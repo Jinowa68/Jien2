@@ -1120,6 +1120,22 @@
     .modal-inner { grid-template-columns: 1fr; }
     #members { padding: 80px 20px; }
   }
+
+  /* ─── MOBILE FIX (2026-12): 文字が右で切れる問題 ─── */
+  @media (max-width: 1024px) {
+    /* id付きセクションの左右60pxの余白がスマホでも残っていたのを縮める */
+    #philosophy, #projects, #solution, #future, #contact { padding-left: 32px; padding-right: 32px; }
+    /* 1列のグリッドが中身（TOILETOWAの大きな文字など）に押されて画面より広がるのを防ぐ */
+    #about, .solution-grid, #future, .philosophy-grid { grid-template-columns: minmax(0, 1fr); }
+    section#news > div { grid-template-columns: minmax(0, 1fr) !important; }
+    .solution-grid > *, #about > *, #future > *, .philosophy-grid > * { min-width: 0; }
+  }
+  @media (max-width: 640px) {
+    #philosophy, #projects, #solution, #future, #contact { padding-left: 20px; padding-right: 20px; }
+    .toiletowa-card { padding: 40px 24px; }
+    .toiletowa-card > div:first-child { margin: -40px -24px 28px -24px !important; height: 200px !important; }
+    .toiletowa-logo { font-size: 38px; }
+  }
 </style>
 </head>
 <body>
